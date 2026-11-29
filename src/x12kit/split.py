@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 from collections import OrderedDict
+from collections.abc import Callable
 from dataclasses import dataclass, replace
-from typing import Callable
 
 from .models import OrderLine, PurchaseOrder
 

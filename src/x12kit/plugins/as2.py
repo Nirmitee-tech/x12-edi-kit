@@ -7,8 +7,8 @@ away and would also let anyone post a forged order.
 """
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 from ..as2diag import PayloadReport
 from ..errors import PluginError, SecurityError
