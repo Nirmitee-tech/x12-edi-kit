@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "x12-edi-kit"
+version = "0.1.0"
+description = "Plugin-based X12 EDI toolkit for Python: build and parse 850 purchase orders, 855 acknowledgments, 856 ship notices, 810 invoices and 997 receipts, with AS2, control numbers, order splitting and missing-shipment alerts."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+authors = [{ name = "Nirmitee.io", email = "hello@nirmitee.io" }]
+keywords = ["x12", "edi", "x12 edi", "edi 850", "edi 855", "edi 856", "edi 810", "edi 997", "as2", "purchase order", "advance ship notice", "supply chain", "drop ship", "edi parser", "edi generator", "medical supply"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Office/Business",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+as2 = ["pyas2lib>=1.4"]
+dev = ["pytest>=7", "pytest-cov", "ruff", "cryptography>=41"]
+
+[project.scripts]
+x12kit = "x12kit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Nirmitee-tech/x12-edi-kit"
+Documentation = "https://github.com/Nirmitee-tech/x12-edi-kit#readme"
+Issues = "https://github.com/Nirmitee-tech/x12-edi-kit/issues"
+"X12 EDI integration services" = "https://nirmitee.io/healthcare-interoperability/x12-edi-healthcare-integration-services/"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/x12kit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 130
+target-version = "py39"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "BLE", "SIM115", "RUF059", "PLR2004", "ARG", "E731"]
