@@ -5,7 +5,7 @@
 Every piece is a plugin. You can add a transaction set (for example 846 inventory or 860 PO change), a control-number store or a transport (SFTP, VAN, API) without forking the library.
 
 [![tests](https://github.com/Nirmitee-tech/x12-edi-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/Nirmitee-tech/x12-edi-kit/actions/workflows/ci.yml)
-![python](https://img.shields.io/badge/python-3.9%20to%203.13-blue)
+![python](https://img.shields.io/badge/python-3.10%20to%203.13-blue)
 ![license](https://img.shields.io/badge/license-Apache--2.0-green)
 ![deps](https://img.shields.io/badge/core%20dependencies-0-brightgreen)
 
@@ -145,7 +145,7 @@ Lessons from a real cutover, built in:
 
 ## Tested
 
-107 tests cover envelopes and delimiters, every count check, each transaction set round trip, a golden 850 file, unit-of-measure refusal, 997 partial acceptance, thread-safe control numbers, plugin loading, order splitting, the state machine, MDN rejections, reply matching, the CLI, and a full signed and encrypted AS2 exchange with throwaway certificates. CI runs on Python 3.9 to 3.13.
+107 tests cover envelopes and delimiters, every count check, each transaction set round trip, a golden 850 file, unit-of-measure refusal, 997 partial acceptance, thread-safe control numbers, plugin loading, order splitting, the state machine, MDN rejections, reply matching, the CLI, and a full signed and encrypted AS2 exchange with throwaway certificates. CI runs on Python 3.10 to 3.13.
 
 ```bash
 pip install -e ".[dev,as2]" && pytest

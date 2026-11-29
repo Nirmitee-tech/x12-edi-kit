@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Plugin-based X12 EDI toolkit for Python: build and parse 850 purchase orders, 855 acknowledgments, 856 ship notices, 810 invoices and 997 receipts, with AS2, control numbers, order splitting and missing-shipment alerts."
 readme = "README.md"
 license = "Apache-2.0"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "Nirmitee.io", email = "hello@nirmitee.io" }]
 keywords = ["x12", "edi", "x12 edi", "edi 850", "edi 855", "edi 856", "edi 810", "edi 997", "as2", "purchase order", "advance ship notice", "supply chain", "drop ship", "edi parser", "edi generator", "medical supply"]
 classifiers = [
@@ -46,7 +46,7 @@ addopts = "-q"
 
 [tool.ruff]
 line-length = 130
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S", "BLE", "SIM115", "RUF059", "PLR2004", "ARG", "E731"]
