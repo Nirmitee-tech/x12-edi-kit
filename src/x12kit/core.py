@@ -27,11 +27,19 @@ class Delimiters:
         if len(raw) < ISA_LENGTH or not raw.startswith("ISA"):
             raise ParseError("Interchange must start with a 106-character ISA segment")
         element = raw[3]
+        if element in (" ", "\r", "\n"):
+            raise ParseError(f"ISA element separator cannot be whitespace ({element!r})")
+        component = raw[104]
+        segment = raw[105]
+        if len({element, component, segment}) != 3:
+            raise ParseError(
+                f"ISA delimiters must be distinct (element={element!r}, component={component!r}, segment={segment!r})"
+            )
         parts = raw[:ISA_LENGTH].split(element)
         if len(parts) != 17:
             raise ParseError(f"ISA must have 16 elements, found {len(parts) - 1}")
         repetition = parts[11] if parts[12] >= "00402" and len(parts[11]) == 1 else "^"
-        return cls(element=element, component=raw[104], repetition=repetition, segment=raw[105])
+        return cls(element=element, component=component, repetition=repetition, segment=segment)
 
 
 @dataclass
