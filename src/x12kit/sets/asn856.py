@@ -31,22 +31,34 @@ class ShipNotice856(TransactionSet):
     def read(self, txn: Transaction) -> ShipNotice:
         bsn = self.require(txn, "BSN")
         prf = self.require(txn, "PRF")
-        hl_ids = set()
+        hl_ids: set[str] = set()
         for seg in txn.find_all("HL"):
-            if seg.get(2) and seg.get(2) not in hl_ids:
-                raise ValidationError(f"HL {seg.get(1)} points to parent {seg.get(2)}, which comes later or does not exist")
-            hl_ids.add(seg.get(1))
+            hl_id = seg.get(1).strip()
+            parent_id = seg.get(2).strip()
+            if not hl_id:
+                raise ValidationError("HL segment is missing its HL01 identifier")
+            if hl_id in hl_ids:
+                raise ValidationError(f"Duplicate HL01 identifier {hl_id!r}; each HL loop must have a unique ID")
+            if parent_id and parent_id not in hl_ids:
+                raise ValidationError(f"HL {hl_id} points to parent {parent_id}, which comes later or does not exist")
+            hl_ids.add(hl_id)
         td5 = txn.find("TD5")
         lines: list[ShipLine] = []
         lin = None
         for seg in txn.segments:
             if seg.tag == "LIN":
+                if lin is not None:
+                    raise ValidationError(f"LIN line {lin.get(1)!r} has no matching SN1 shipped-quantity segment")
                 lin = seg
-            elif seg.tag == "SN1" and lin is not None:
+            elif seg.tag == "SN1":
+                if lin is None:
+                    raise ValidationError("SN1 segment appeared before any LIN item segment")
                 ids = dict(zip(lin.elements[1::2], lin.elements[2::2]))
                 lines.append(ShipLine(line=lin.get(1), vendor_part=ids.get("VP", ""),
                                       quantity=dec(seg.get(2), "SN102"), uom=seg.get(3)))
                 lin = None
+        if lin is not None:
+            raise ValidationError(f"LIN line {lin.get(1)!r} has no matching SN1 shipped-quantity segment")
         return ShipNotice(
             shipment_id=bsn.get(2), date=bsn.get(3), po_number=prf.get(1),
             carrier=td5.get(3) if td5 else "",

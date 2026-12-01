@@ -114,3 +114,12 @@ def test_components():
 def test_version_00501_reads_repetition_separator():
     raw = GOOD.replace("*U*00401*", "*^*00501*")
     assert parse(raw).delimiters.repetition == "^"
+
+
+def test_colliding_isa_delimiters_are_refused():
+    colliding_component = GOOD[:104] + "*" + GOOD[105:]
+    with pytest.raises(ParseError, match="distinct"):
+        parse(colliding_component)
+    colliding_segment = GOOD[:105] + "*" + GOOD[106:]
+    with pytest.raises(ParseError, match="distinct"):
+        parse(colliding_segment)

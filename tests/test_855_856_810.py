@@ -71,6 +71,24 @@ def test_856_without_prf_is_refused(store):
         read(raw)
 
 
+def test_856_duplicate_or_empty_hl_id_is_refused(store):
+    dup = build("856", asn(), sender=SUPPLIER, receiver=BUYER, store=store, now=NOW).replace("HL*3*2*I", "HL*2*1*I")
+    with pytest.raises(ValidationError, match="Duplicate HL01"):
+        read(dup)
+    empty = build("856", asn(), sender=SUPPLIER, receiver=BUYER, store=store, now=NOW).replace("HL*3*2*I", "HL**2*I")
+    with pytest.raises(ValidationError, match="missing its HL01"):
+        read(empty)
+
+
+def test_856_orphan_lin_or_sn1_is_refused(store):
+    no_sn1 = drop_segment(build("856", asn(), sender=SUPPLIER, receiver=BUYER, store=store, now=NOW), "SN1*")
+    with pytest.raises(ValidationError, match="matching SN1"):
+        read(no_sn1)
+    no_lin = drop_segment(build("856", asn(), sender=SUPPLIER, receiver=BUYER, store=store, now=NOW), "LIN*")
+    with pytest.raises(ValidationError, match="before any LIN"):
+        read(no_lin)
+
+
 def invoice(total=None):
     return Invoice("INV-88412", "20260601", "58213-0",
                    [InvoiceLine("1", Decimal(40), "BX", Decimal("7.45"), "GLV-NIT-M-100")], total)
